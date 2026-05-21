@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-const WEDDING = new Date("2025-09-03T17:00:00-04:00").getTime();
+const WEDDING = new Date("2026-09-03T17:00:00-04:00").getTime();
 
 function calc() {
   const diff = Math.max(0, WEDDING - Date.now());
