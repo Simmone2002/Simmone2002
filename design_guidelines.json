@@ -1,0 +1,106 @@
+{
+  "theme": "light",
+  "archetype": "Organic & Earthy / Luxury",
+  "colors": {
+    "background": "#FDFCF9",
+    "surface": "#FFFFFF",
+    "text": "#2A2522",
+    "primary": "#D4AF37",
+    "primary_hover": "#B8962E",
+    "accents": {
+      "sage": "#9CAF88",
+      "blush": "#FDECEF",
+      "mehndi_green": "#0A3B2A",
+      "nikkah_rosegold": "#B76E79",
+      "champagne": "#F7E7CE"
+    },
+    "border": "#E8E2D2"
+  },
+  "typography": {
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Great+Vibes&family=Outfit:wght@300;400;500&display=swap",
+    "headings": {
+      "family": "'Cormorant Garamond', serif",
+      "weight": "300, 400",
+      "styles": "Use tracking-tight for a modern editorial feel. H1 should be text-5xl to text-7xl depending on breakpoint."
+    },
+    "script": {
+      "family": "'Great Vibes', cursive",
+      "styles": "Use for delicate accents, names, and 'are getting married'. Generally larger (text-4xl to text-6xl) as script fonts render smaller."
+    },
+    "body": {
+      "family": "'Outfit', sans-serif",
+      "weight": "300, 400",
+      "styles": "Clean, minimal spacing. Use text-sm to text-base, tracking-wide for overlines and labels."
+    }
+  },
+  "layout_spacing": {
+    "philosophy": "Generous Spacing (p-12 to p-32). Let the content breathe to convey luxury.",
+    "event_cards": "Glassmorphism: bg-white/40 backdrop-blur-xl border border-white/40 shadow-2xl rounded-2xl p-8. Ensure text inside is readable.",
+    "bento_grid": "Not strictly bento, but use asymmetrical editorial layouts for 'Our Story' and 'Dress Code'."
+  },
+  "motion": {
+    "envelope_scene": "Full-screen fixed overlay. When tapped, animate envelope flap opening (rotateX), invitation card translates upwards, then the entire envelope container fades out to reveal the hero section underneath.",
+    "particles": "Subtle ambient floating particles (gold flecks or rose petals) using framer-motion. Create a floating effect that loops indefinitely.",
+    "scroll": "Smooth scrolling using Lenis (or standard smooth scroll behavior if Lenis is unavailable). Use parallax on hero background and the Ghibli couple illustration.",
+    "hover_states": "Elegant and slow transitions (duration-500) on buttons and cards."
+  },
+  "image_urls": [
+    {
+      "url": "https://static.prod-images.emergentagent.com/jobs/8539a073-89b7-492c-956f-0419370bf3bb/images/79b6035c1a6e3ac4acd314b7d0fa89bd1093412550ae37c9f84ad269c61cce4f.png",
+      "category": "envelope_wax_seal",
+      "description": "Luxurious cream off-white paper envelope with a shiny gold wax seal. Use as the central element in the opening interactive scene."
+    },
+    {
+      "url": "https://static.prod-images.emergentagent.com/jobs/8539a073-89b7-492c-956f-0419370bf3bb/images/860761ac5dd717c235e2e481111abf196f1d5d9410e035916b97dc1bce10b377.png",
+      "category": "hero_background",
+      "description": "Beautiful outdoor wedding venue by a lake at golden hour. Use as the main parallax hero background. Needs a dark/light overlay so text remains readable."
+    },
+    {
+      "url": "https://static.prod-images.emergentagent.com/jobs/8539a073-89b7-492c-956f-0419370bf3bb/images/c471a4d9256b53c1b0930a49e4488b7b7b295f4151c220ba3c18135a44f6f9d4.png",
+      "category": "couple_illustration",
+      "description": "Ghibli-inspired hand-drawn illustration of the couple. Place elegantly in the hero section or 'Our Story' section with a gentle sway (rotate/translate) animation."
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1738217383884-84db20cde12b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MjJ8MHwxfHNlYXJjaHwzfHxlbGVnYW50JTIwd2VkZGluZyUyMGNhbmRsZXMlMjBib2tlaHxlbnwwfHx8fDE3Nzk0MDQxMTR8MA&ixlib=rb-4.1.0&q=85",
+      "category": "story_image",
+      "description": "Elegant crystal candelabra bokeh. Use in the 'Our Story' editorial layout alongside text."
+    },
+    {
+      "url": "https://static.prod-images.emergentagent.com/jobs/8539a073-89b7-492c-956f-0419370bf3bb/images/90906a5d8eccbf69d2ecdafe0285f545c2d0ee04a1aad15158a8cdb276ad7a58.png",
+      "category": "event_mehndi",
+      "description": "Deep green and gold luxurious abstract texture. Use as the background for the Mehndi event card (apply bg-cover and bg-center)."
+    },
+    {
+      "url": "https://static.prod-images.emergentagent.com/jobs/8539a073-89b7-492c-956f-0419370bf3bb/images/7a81dba5a9259a489695f9fadb4d562a37d7a5cf39f40331ed7378aee7c09211.png",
+      "category": "event_nikkah",
+      "description": "Soft ivory and rose gold abstract texture. Use as the background for the Nikkah event card."
+    },
+    {
+      "url": "https://static.prod-images.emergentagent.com/jobs/8539a073-89b7-492c-956f-0419370bf3bb/images/c2c2400c6108c0069ec3bc5c27e3805c24306b183a3e9943dbcb230ca14b1181.png",
+      "category": "event_reception",
+      "description": "Blush pink, sage green, and champagne abstract texture. Use as the background for the Reception event card."
+    },
+    {
+      "url": "https://static.prod-images.emergentagent.com/jobs/8539a073-89b7-492c-956f-0419370bf3bb/images/c4bfa01b971e0b569e73664049ddc705cc8609f5b75a6aa8002b876d844678b3.png",
+      "category": "footer_motif",
+      "description": "Delicate desi South Asian floral border motif. Center in the footer area."
+    }
+  ],
+  "components_strategy": {
+    "forms": "For RSVP: Heavily customize inputs to look editorial. Use pure HTML/Tailwind for simplicity or Shadcn if preferred. Inputs should have transparent backgrounds with a solid bottom border (border-b) and gold focus rings.",
+    "buttons": "Primary: Gold background (#D4AF37), text-white, rounded-full, px-8 py-3. Hover states should lift slightly and darken.",
+    "audio_toggle": "Floating circular button (bottom right, fixed). Must use an audio element with loop and an actual audio source (e.g. royalty-free mp3). Toggle mute on click.",
+    "countdown": "A grid of 4 vertical flex blocks (Days, Hours, Minutes, Seconds) with large serif numbers and tiny sans-serif labels."
+  },
+  "instructions_to_main_agent": [
+    "Inject the 'google_fonts_url' into the document head (index.html).",
+    "Install 'lucide-react' and 'framer-motion' using yarn/npm.",
+    "Build the 'Interactive Envelope' as a high z-index overlay on the page load. Use framer-motion to control state. The user must click 'Tap to Open' to trigger the animation sequence, which ends by unmounting the overlay to reveal the site.",
+    "The Hero Section should feature the names 'Simmone & Kaamil' layered beautifully over the 'hero_background' image. Use absolute positioning and parallax effects for depth.",
+    "Implement the background music feature using standard HTML5 <audio> tag. Auto-play might be blocked by browsers, so trigger playback when the user clicks 'Tap to Open' on the envelope.",
+    "For the Events section, map the 3 event textures to their respective cards. Use glassmorphism overlays so the text remains legible over the textures.",
+    "Use framer-motion to create subtle floating particles (small divs styled as gold dots) across the viewport.",
+    "Ensure all interactive elements (buttons, inputs, music toggle, envelope tap) have descriptive 'data-testid' attributes.",
+    "Make the site fully mobile responsive (use grid-cols-1 for mobile, md:grid-cols-3 for events)."
+  ]
+}
