@@ -2,10 +2,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
 /**
- * Minimalist modern envelope.
- * Single clean cream rectangle + one top triangular flap.
- * Wax seal perfectly centered on the geometric center where the flap tip meets the body.
- * Smooth, elegant open animation.
+ * Minimal full-screen envelope inspired by the reference photo:
+ * cream paper fills the viewport, 4 diagonal folds meeting at center,
+ * a single gold wax seal with an embossed heart at the geometric center.
+ * Tap anywhere to open. The whole thing fades / lifts away on tap.
  */
 export default function Envelope({ onOpen }) {
   const [stage, setStage] = useState("idle"); // idle -> opening -> done
@@ -16,7 +16,7 @@ export default function Envelope({ onOpen }) {
     setTimeout(() => {
       setStage("done");
       onOpen?.();
-    }, 2200);
+    }, 1700);
   };
 
   return (
@@ -26,206 +26,192 @@ export default function Envelope({ onOpen }) {
           key="envelope-scene"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-40 flex items-center justify-center overflow-hidden"
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-40 overflow-hidden cursor-elegant"
+          onClick={trigger}
+          role="button"
+          aria-label="Open invitation"
           data-testid="envelope-scene"
         >
-          {/* Cinematic golden-hour backdrop */}
-          <div className="absolute inset-0">
-            <motion.div
-              className="absolute inset-0 bg-cover bg-center"
+          {/* PAPER — full viewport cream */}
+          <motion.div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(120% 90% at 50% 35%, #FDFAF1 0%, #F6EEDB 60%, #EFE3C4 100%)",
+            }}
+            animate={stage === "opening" ? { scale: 1.06, opacity: 0 } : {}}
+            transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {/* paper grain */}
+            <div
+              className="absolute inset-0 opacity-[0.22] mix-blend-multiply"
               style={{
                 backgroundImage:
-                  "url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=85&w=2400&auto=format&fit=crop')",
-                filter: "saturate(1.05) brightness(0.92) blur(10px)",
-                transform: "scale(1.18)",
+                  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/></svg>\")",
               }}
-              animate={{ scale: [1.18, 1.22, 1.18] }}
-              transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#FDFCF9]/55 via-[#3a2820]/12 to-[#FDFCF9]/80" />
-            <div className="absolute inset-0" style={{
-              background:
-                "radial-gradient(ellipse 65% 55% at center, rgba(255,225,170,0.18), rgba(0,0,0,0) 72%)",
-            }} />
-            {Array.from({ length: 18 }).map((_, i) => (
-              <motion.span
-                key={i}
-                className="absolute rounded-full"
-                style={{
-                  left: `${(i * 53) % 100}%`,
-                  top: `${(i * 37) % 100}%`,
-                  width: 3 + (i % 4) * 2,
-                  height: 3 + (i % 4) * 2,
-                  background:
-                    "radial-gradient(circle, rgba(247,231,206,0.9), rgba(212,175,55,0) 70%)",
-                  filter: "blur(3px)",
-                }}
-                animate={{ y: [0, -28, 0], opacity: [0.35, 0.9, 0.35] }}
-                transition={{ duration: 8 + (i % 5), repeat: Infinity, ease: "easeInOut", delay: i * 0.18 }}
-              />
-            ))}
-          </div>
-
-          {/* Centerpiece */}
-          <div className="relative z-10 px-6 text-center select-none w-full">
-            <motion.p
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: stage === "opening" ? 0 : 1, y: 0 }}
-              transition={{ duration: 1.3, delay: 0.2 }}
-              className="mb-8 tracking-luxe text-[10px] sm:text-[11px] text-[#5b5046] uppercase"
-            >
-              <span className="hair-rule-h mr-4" />
-              The Wedding Of
-              <span className="hair-rule-h ml-4" />
-            </motion.p>
-
-            {/* ENVELOPE */}
-            <motion.button
-              onClick={trigger}
-              whileHover={stage === "idle" ? { scale: 1.012 } : {}}
-              whileTap={stage === "idle" ? { scale: 0.988 } : {}}
-              animate={
-                stage === "opening"
-                  ? { y: 24, scale: 1.04, opacity: 0 }
-                  : { y: [0, -3, 0] }
-              }
-              transition={
-                stage === "opening"
-                  ? { duration: 1.4, delay: 0.7, ease: [0.22, 1, 0.36, 1] }
-                  : { duration: 5.5, repeat: Infinity, ease: "easeInOut" }
-              }
-              className="relative mx-auto block cursor-elegant"
+            {/* subtle warm vignette */}
+            <div
+              className="absolute inset-0 pointer-events-none"
               style={{
-                width: "min(86vw, 440px)",
-                aspectRatio: "1.5 / 1",
-                perspective: "1400px",
+                background:
+                  "radial-gradient(ellipse 90% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(58,40,20,0.08) 100%)",
               }}
-              data-testid="envelope-button"
-              aria-label="Open invitation"
+            />
+            {/* 4 diagonal folds — corners to center */}
+            <svg
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              className="absolute inset-0 w-full h-full pointer-events-none"
             >
-              {/* Body (inside paper) — minimal cream rectangle */}
-              <div
-                className="absolute inset-0 rounded-[3px] envelope-shadow"
-                style={{
-                  background:
-                    "linear-gradient(180deg, #FDFAF1 0%, #F4ECD8 100%)",
-                }}
-              >
-                {/* very subtle paper grain */}
-                <div className="absolute inset-0 opacity-[0.18] rounded-[3px]" style={{
-                  backgroundImage:
-                    "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/></svg>\")",
-                  mixBlendMode: "multiply",
-                }} />
-                {/* faint diagonal fold line (subtle, single) */}
-                <svg viewBox="0 0 600 400" preserveAspectRatio="none" className="absolute inset-0 w-full h-full opacity-25">
-                  <line x1="0" y1="0" x2="300" y2="200" stroke="#B8962E" strokeWidth="0.5" />
-                  <line x1="600" y1="0" x2="300" y2="200" stroke="#B8962E" strokeWidth="0.5" />
-                </svg>
-              </div>
+              <defs>
+                <linearGradient id="foldGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="rgba(140,110,40,0)" />
+                  <stop offset="50%" stopColor="rgba(140,110,40,0.42)" />
+                  <stop offset="100%" stopColor="rgba(140,110,40,0)" />
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="0" x2="50" y2="50" stroke="url(#foldGrad)" strokeWidth="0.55" vectorEffect="non-scaling-stroke" />
+              <line x1="100" y1="0" x2="50" y2="50" stroke="url(#foldGrad)" strokeWidth="0.55" vectorEffect="non-scaling-stroke" />
+              <line x1="0" y1="100" x2="50" y2="50" stroke="url(#foldGrad)" strokeWidth="0.55" vectorEffect="non-scaling-stroke" />
+              <line x1="100" y1="100" x2="50" y2="50" stroke="url(#foldGrad)" strokeWidth="0.55" vectorEffect="non-scaling-stroke" />
+            </svg>
+            {/* slight shadow at the V meeting point */}
+            <div
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[42vmin] h-[42vmin] rounded-full pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(58,40,20,0.08) 0%, rgba(58,40,20,0) 60%)",
+              }}
+            />
+          </motion.div>
 
-              {/* TOP TRIANGLE FLAP (animated) — opens upward, rotateX */}
-              <motion.div
-                className="absolute inset-0"
-                style={{
-                  transformOrigin: "top center",
-                  transformStyle: "preserve-3d",
-                }}
-                animate={{ rotateX: stage === "opening" ? -176 : 0 }}
-                transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-              >
-                {/* The actual triangular flap shape */}
-                <div
-                  className="absolute inset-0 rounded-[3px]"
-                  style={{
-                    clipPath: "polygon(0 0, 100% 0, 50% 66%)",
-                    background:
-                      "linear-gradient(180deg, #FBF5E5 0%, #F0E4C6 60%, #E5D4A6 100%)",
-                    boxShadow:
-                      "0 20px 28px -22px rgba(58,40,20,0.35), inset 0 1px 0 rgba(255,255,255,0.5)",
-                  }}
-                />
-                {/* hairline along the fold tip — subtle */}
-                <svg viewBox="0 0 600 400" preserveAspectRatio="none" className="absolute inset-0 w-full h-full opacity-30 pointer-events-none">
-                  <line x1="0" y1="0" x2="300" y2="264" stroke="#B8962E" strokeWidth="0.5" />
-                  <line x1="600" y1="0" x2="300" y2="264" stroke="#B8962E" strokeWidth="0.5" />
-                </svg>
-              </motion.div>
+          {/* WAX SEAL — perfectly centered, embossed heart */}
+          <motion.div
+            className="absolute left-1/2 top-1/2 pointer-events-none"
+            style={{ x: "-50%", y: "-50%" }}
+            animate={
+              stage === "opening"
+                ? { scale: [1, 1.18, 0.9], opacity: [1, 1, 0] }
+                : { scale: [1, 1.035, 1] }
+            }
+            transition={
+              stage === "opening"
+                ? { duration: 1.2, ease: [0.22, 1, 0.36, 1], times: [0, 0.5, 1] }
+                : { duration: 3.6, repeat: Infinity, ease: "easeInOut" }
+            }
+          >
+            <WaxSeal />
+          </motion.div>
 
-              {/* WAX SEAL — perfectly centered (geometric center of the envelope).
-                  Sits ON the body so when the flap rotates away it stays. */}
-              <motion.div
-                className="absolute left-1/2 top-1/2 pointer-events-none"
-                style={{ x: "-50%", y: "-50%" }}
-                animate={
-                  stage === "opening"
-                    ? { opacity: 0, scale: 0.85 }
-                    : { scale: [1, 1.05, 1] }
-                }
-                transition={
-                  stage === "opening"
-                    ? { duration: 0.45, ease: "easeOut" }
-                    : { duration: 3.4, repeat: Infinity, ease: "easeInOut" }
-                }
-              >
-                <div
-                  className="relative w-[64px] h-[64px] sm:w-[72px] sm:h-[72px] rounded-full flex items-center justify-center"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 32% 30%, #E8C57A 0%, #C29A3F 42%, #8A6A20 100%)",
-                    boxShadow:
-                      "inset 0 -4px 8px rgba(0,0,0,0.32), inset 0 3px 5px rgba(255,235,180,0.55), 0 10px 22px -6px rgba(126,99,26,0.55)",
-                  }}
-                >
-                  {/* inner hairline ring (embossed border) */}
-                  <span
-                    className="absolute rounded-full"
-                    style={{
-                      inset: 6,
-                      boxShadow:
-                        "inset 0 0 0 1px rgba(255,235,180,0.45), inset 0 0 0 1.5px rgba(120,90,30,0.25)",
-                    }}
-                  />
-                  {/* embossed S & K — perfectly centered via flex parent */}
-                  <span
-                    className="relative text-white/95"
-                    style={{
-                      fontFamily: "'Cormorant Garamond', serif",
-                      fontWeight: 500,
-                      fontSize: "17px",
-                      letterSpacing: "0.05em",
-                      lineHeight: 1,
-                      textShadow:
-                        "0 1px 0 rgba(120,90,30,0.55), 0 -1px 0 rgba(255,235,180,0.35)",
-                    }}
-                  >
-                    S&nbsp;&amp;&nbsp;K
-                  </span>
-                </div>
-              </motion.div>
-            </motion.button>
-
-            {/* CTA */}
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: stage === "opening" ? 0 : 1 }}
-              transition={{ duration: 1.2, delay: 0.6 }}
-              className="mt-14 flex items-center justify-center gap-2 font-serif-lux italic text-[14px] sm:text-[15px] text-[#5b5046] tracking-wide"
-            >
-              <motion.span
-                animate={{ opacity: [0.7, 1, 0.7] }}
-                transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-                className="font-script text-[#7A5A18] text-[26px] leading-none"
-                style={{ textShadow: "0 1px 2px rgba(255,255,255,0.45)" }}
-              >
-                tap
-              </motion.span>
-              to open
-            </motion.p>
-          </div>
+          {/* tiny tap hint — pulsing, very subtle, bottom */}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={stage === "opening" ? { opacity: 0 } : { opacity: [0.5, 0.9, 0.5] }}
+            transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute bottom-10 left-1/2 -translate-x-1/2 tracking-luxe-sm text-[10px] uppercase text-[#7A5A18]/80"
+          >
+            tap to open
+          </motion.p>
         </motion.section>
       )}
     </AnimatePresence>
+  );
+}
+
+/** Gold wax seal with hand-drawn embossed heart — natural imperfect edge */
+function WaxSeal() {
+  return (
+    <div className="relative" style={{ width: "30vmin", height: "30vmin", maxWidth: 220, maxHeight: 220, minWidth: 130, minHeight: 130 }}>
+      <svg viewBox="0 0 200 200" className="absolute inset-0 w-full h-full drop-shadow-[0_14px_22px_rgba(126,99,26,0.45)]">
+        <defs>
+          {/* radial gold for the body */}
+          <radialGradient id="wax" cx="38%" cy="32%" r="78%">
+            <stop offset="0%" stopColor="#F2D58C" />
+            <stop offset="38%" stopColor="#D2A847" />
+            <stop offset="78%" stopColor="#A37B22" />
+            <stop offset="100%" stopColor="#7A5A18" />
+          </radialGradient>
+          {/* embossed darken used for heart shading */}
+          <radialGradient id="emb" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stopColor="rgba(255,235,180,0.45)" />
+            <stop offset="100%" stopColor="rgba(80,55,15,0.0)" />
+          </radialGradient>
+          {/* organic seal edge */}
+          <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="3" />
+            <feDisplacementMap in="SourceGraphic" scale="6" />
+          </filter>
+          <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="1.5" />
+          </filter>
+        </defs>
+
+        {/* organic wax body */}
+        <g filter="url(#rough)">
+          <circle cx="100" cy="100" r="84" fill="url(#wax)" />
+        </g>
+        {/* inner highlight wash */}
+        <circle cx="100" cy="100" r="80" fill="url(#emb)" />
+        {/* faint inner ring (embossed) */}
+        <circle cx="100" cy="100" r="74" fill="none" stroke="rgba(255,235,180,0.35)" strokeWidth="0.8" />
+        <circle cx="100" cy="100" r="74" fill="none" stroke="rgba(80,55,15,0.35)" strokeWidth="0.6" transform="translate(0,1.2)" />
+
+        {/* HEART — embossed, slightly imperfect hand-drawn feel */}
+        <g transform="translate(100 102)">
+          {/* dark embossed shadow underneath (gives depth) */}
+          <path
+            d="M0 28
+               C -28 12, -42 -8, -28 -22
+               C -16 -32, -4 -22, 0 -10
+               C 4 -22, 16 -32, 28 -22
+               C 42 -8, 28 12, 0 28 Z"
+            fill="none"
+            stroke="rgba(80,55,15,0.55)"
+            strokeWidth="3.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            transform="translate(0.8, 1.4)"
+            filter="url(#softShadow)"
+          />
+          {/* light highlight on top of heart edge */}
+          <path
+            d="M0 28
+               C -28 12, -42 -8, -28 -22
+               C -16 -32, -4 -22, 0 -10
+               C 4 -22, 16 -32, 28 -22
+               C 42 -8, 28 12, 0 28 Z"
+            fill="none"
+            stroke="rgba(255,235,180,0.6)"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            transform="translate(-0.5, -0.9)"
+          />
+          {/* main heart stroke */}
+          <path
+            d="M0 28
+               C -28 12, -42 -8, -28 -22
+               C -16 -32, -4 -22, 0 -10
+               C 4 -22, 16 -32, 28 -22
+               C 42 -8, 28 12, 0 28 Z"
+            fill="none"
+            stroke="rgba(120,90,30,0.85)"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* tiny tail / signature flourish at the bottom-right (matches reference) */}
+          <path
+            d="M2 28 C 6 32, 9 34, 12 33"
+            fill="none"
+            stroke="rgba(120,90,30,0.75)"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+        </g>
+      </svg>
+    </div>
   );
 }
