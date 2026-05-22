@@ -1,111 +1,130 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
-/** Subtle jharokha / arch SVG framing — modern, minimal */
-function Jharokha({ className = "", color = "#D4AF37" }) {
-  return (
-    <svg viewBox="0 0 240 360" className={className} fill="none" stroke={color} strokeWidth="0.8" aria-hidden>
-      <path d="M10 350 V 130 Q 10 10 120 10 Q 230 10 230 130 V 350" opacity="0.55" />
-      <path d="M30 350 V 140 Q 30 30 120 30 Q 210 30 210 140 V 350" opacity="0.35" />
-      <circle cx="120" cy="22" r="2.2" fill={color} />
-    </svg>
-  );
-}
-
+/**
+ * Hero = SKY (top) with elegant overlay text + Royal Ambassador watercolor illustration (below).
+ * Designed mobile-first. Text is small, refined, blended.
+ */
 export default function ReceptionHero() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const bgY = useTransform(scrollYProgress, [0, 1], [0, 160]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.18]);
-  const bgBlur = useTransform(scrollYProgress, [0, 0.6, 1], ["blur(0px)", "blur(2px)", "blur(6px)"]);
-  const veil = useTransform(scrollYProgress, [0, 1], [0.35, 0.7]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -80]);
-
-  const stagger = {
-    hidden: { opacity: 0, y: 28 },
-    show: (i = 0) => ({
-      opacity: 1, y: 0,
-      transition: { duration: 1.4, delay: 0.25 + i * 0.22, ease: [0.22, 1, 0.36, 1] },
-    }),
-  };
+  const venueY = useTransform(scrollYProgress, [0, 1], [0, -30]);
+  const venueScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.4], [1, 0]);
 
   return (
-    <section ref={ref} className="relative min-h-[100svh] w-full overflow-hidden" data-testid="hero-section">
-      {/* Royal Ambassador venue parallax */}
-      <motion.div style={{ y: bgY, scale: bgScale, filter: bgBlur }} className="absolute inset-0 -top-10 -bottom-10">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage:
-              "url('https://customer-assets.emergentagent.com/job_golden-union/artifacts/7h885ohh_Royal%20Ambasador.jpg')",
-          }}
-        />
-        {/* Warm cinematic veils */}
-        <motion.div style={{ opacity: veil }} className="absolute inset-0 bg-gradient-to-b from-[#FDFCF9]/30 via-[#3a2820]/15 to-[#FDFCF9]" />
-        <div className="absolute inset-0" style={{
-          background: "radial-gradient(ellipse at center, rgba(212,175,55,0.10), rgba(0,0,0,0) 60%), linear-gradient(180deg, rgba(58,40,20,0.18), rgba(58,40,20,0.0) 30%, rgba(253,252,249,0.0) 60%, rgba(253,252,249,0.85))",
+    <section
+      ref={ref}
+      className="relative min-h-[100svh] w-full overflow-hidden"
+      data-testid="hero-section"
+      style={{
+        background:
+          "linear-gradient(180deg, #f7d6b3 0%, #f3c79a 14%, #f5cfb1 28%, #f9e1c5 42%, #fcecd3 55%, #fdf3e0 66%, #FBF6EA 76%, #FBF6EA 100%)",
+      }}
+    >
+      {/* Soft drifting clouds */}
+      <div className="absolute inset-x-0 top-0 h-[58%] overflow-hidden pointer-events-none">
+        {[
+          { l: "-10%", t: "12%", w: 380, o: 0.5, d: 70 },
+          { l: "55%",  t: "8%",  w: 320, o: 0.45, d: 90 },
+          { l: "30%",  t: "26%", w: 480, o: 0.35, d: 110 },
+          { l: "70%",  t: "34%", w: 280, o: 0.4, d: 80 },
+        ].map((c, i) => (
+          <motion.div
+            key={i}
+            className="absolute rounded-full"
+            style={{
+              left: c.l, top: c.t, width: c.w, height: c.w * 0.32,
+              background: `radial-gradient(ellipse at center, rgba(255,255,255,${c.o}), rgba(255,255,255,0) 65%)`,
+              filter: "blur(14px)",
+            }}
+            animate={{ x: [0, 30, 0] }}
+            transition={{ duration: c.d, repeat: Infinity, ease: "easeInOut" }}
+          />
+        ))}
+        {/* Faint sun glow */}
+        <div className="absolute" style={{
+          right: "12%", top: "14%", width: 180, height: 180,
+          borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(255,235,180,0.65), rgba(255,235,180,0) 60%)",
+          filter: "blur(8px)",
         }} />
-      </motion.div>
+      </div>
 
-      {/* Subtle jharokha arches */}
-      <Jharokha className="hidden md:block absolute left-6 top-1/2 -translate-y-1/2 w-32 h-auto opacity-60" />
-      <Jharokha className="hidden md:block absolute right-6 top-1/2 -translate-y-1/2 w-32 h-auto opacity-60" />
-
-      <motion.div style={{ y: textY }} className="relative z-10 pt-24 sm:pt-32 pb-24 px-6 text-center">
-        <motion.p variants={stagger} initial="hidden" animate="show" custom={0} className="tracking-luxe text-[10px] sm:text-[11px] text-[#5b5046] uppercase">
-          <span className="hair-rule-h mr-3" /> The Wedding Reception <span className="hair-rule-h ml-3" />
+      {/* Sky text overlay — small, elegant, modern */}
+      <motion.div
+        style={{ opacity: textOpacity }}
+        className="relative z-10 pt-16 sm:pt-24 px-6 text-center"
+      >
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.3, delay: 0.4 }}
+          className="tracking-luxe text-[9px] sm:text-[10px] text-[#5b5046] uppercase"
+        >
+          <span className="hair-rule-h mr-3" /> Together with their families <span className="hair-rule-h ml-3" />
         </motion.p>
 
-        {/* Urdu-inspired accent (decorative) */}
-        <motion.p variants={stagger} initial="hidden" animate="show" custom={1}
-          className="mt-6 text-[#B8962E]/85"
-          style={{ fontFamily: "'Great Vibes', cursive", fontSize: "clamp(28px, 4vw, 40px)" }}
+        <motion.p
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.5, delay: 0.7 }}
+          className="mt-6 font-script text-[#7E631A] text-2xl sm:text-3xl"
           aria-hidden
         >
           سِمونی &amp; کامِل
         </motion.p>
 
         <motion.h1
-          variants={stagger} initial="hidden" animate="show" custom={2}
-          className="mt-4 font-serif-lux text-[#2A2522] text-5xl sm:text-7xl lg:text-[120px] leading-[0.98]"
-          style={{ letterSpacing: "0.16em" }}
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.5, delay: 0.9 }}
+          className="mt-4 font-serif-lux text-[#2A2522] text-2xl sm:text-4xl lg:text-5xl"
+          style={{ letterSpacing: "0.32em", fontWeight: 400 }}
         >
-          S I M M O N E
+          SIMMONE &amp; KAAMIL
         </motion.h1>
 
-        <motion.div variants={stagger} initial="hidden" animate="show" custom={3} className="my-3 sm:my-5 flex items-center justify-center gap-5">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.5, delay: 1.2 }}
+          className="mt-4 flex items-center justify-center gap-3 text-[#5b5046]"
+        >
           <span className="hair-rule-h" />
-          <span className="font-script text-[#B8962E] text-5xl sm:text-6xl leading-none">&amp;</span>
+          <span className="font-serif-lux italic text-[12px] sm:text-[13px]">are getting married</span>
           <span className="hair-rule-h" />
         </motion.div>
-
-        <motion.h1
-          variants={stagger} initial="hidden" animate="show" custom={4}
-          className="font-serif-lux text-[#2A2522] text-5xl sm:text-7xl lg:text-[120px] leading-[0.98]"
-          style={{ letterSpacing: "0.16em" }}
-        >
-          K A A M I L
-        </motion.h1>
 
         <motion.p
-          variants={stagger} initial="hidden" animate="show" custom={5}
-          className="mt-10 font-script text-[#B8962E] text-4xl sm:text-5xl"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.5, delay: 1.4 }}
+          className="mt-5 font-serif-lux text-[#3a342f] text-[13px] sm:text-sm tracking-[0.42em]"
         >
-          are getting married
+          03 &middot; 09 &middot; 2026
         </motion.p>
+        <p className="mt-1 font-serif-lux italic text-[11px] sm:text-[12px] text-[#5b5046]">
+          Royal Ambassador &middot; Caledon, Ontario
+        </p>
+      </motion.div>
 
-        <motion.div variants={stagger} initial="hidden" animate="show" custom={6} className="mt-12 flex flex-col items-center gap-4">
-          <div className="flex items-baseline gap-6 font-serif-lux text-[#2A2522]">
-            <span className="text-2xl sm:text-3xl">03</span>
-            <span className="text-xs tracking-luxe text-[#5b5046] uppercase">·  September  ·</span>
-            <span className="text-2xl sm:text-3xl">2026</span>
-          </div>
-          <p className="font-serif-lux italic text-[14px] sm:text-base text-[#5b5046]">
-            Royal Ambassador Event Centre &nbsp;·&nbsp; Caledon, Ontario
-          </p>
-          <div className="hair-rule mt-4" />
-          <p className="font-serif-lux italic text-[12px] text-[#5b5046]/80 mt-1">scroll gently</p>
-        </motion.div>
+      {/* Watercolor venue floating at bottom */}
+      <motion.div
+        style={{ y: venueY, scale: venueScale }}
+        className="absolute inset-x-0 bottom-0"
+      >
+        <motion.img
+          src="/illustrations/venue.png"
+          alt="Watercolor illustration of Royal Ambassador Event Centre"
+          className="block w-full max-w-[1200px] mx-auto -mb-2"
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          loading="eager"
+        />
+        {/* Bottom seam blend into next section */}
+        <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b from-transparent to-[#FBF6EA]" />
       </motion.div>
     </section>
   );

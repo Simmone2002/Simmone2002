@@ -1,13 +1,12 @@
 import { useState, useRef, useEffect } from "react";
 import Envelope from "@/components/Envelope";
 import ReceptionHero from "@/components/ReceptionHero";
+import ReceptionDay from "@/components/ReceptionDay";
 import OurStory from "@/components/OurStory";
-import CoupleIllustration from "@/components/CoupleIllustration";
 import Events from "@/components/Events";
 import Countdown from "@/components/Countdown";
 import DressCode from "@/components/DressCode";
 import Timeline from "@/components/Timeline";
-import VenueIllustration from "@/components/VenueIllustration";
 import RSVPSection from "@/components/RSVPSection";
 import Closing from "@/components/Closing";
 import Particles from "@/components/Particles";
@@ -54,13 +53,12 @@ export default function Invitation() {
 
       <main className={`relative transition-opacity duration-1000 ${opened ? "opacity-100" : "opacity-0 pointer-events-none"}`} data-testid="main-content">
         <ReceptionHero />
+        <ReceptionDay />
         <OurStory />
-        <CoupleIllustration />
         <Events />
         <Countdown />
         <DressCode />
         <Timeline />
-        <VenueIllustration />
         <RSVPSection />
         <Closing />
       </main>

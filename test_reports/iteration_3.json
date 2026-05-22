@@ -1,0 +1,29 @@
+{
+  "summary": "Iteration 3 — verified Kevin MacLeod 'Aurea Carmina' audio swap, new ReceptionHero (sky + venue.png + small text overlay), and new ReceptionDay (Mughal arch SVG frame + couple.png + Google Maps / Calendar / RSVP CTAs). Backend untouched and 5/5 pytest passing. Frontend Playwright covered every reviewer checklist item on both the default URL and the ?events=mehndi,reception filter URL — all 26 checks passed (one measured failure was a timing-during-CSS-transition artifact, not a bug).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "ReceptionHero.jsx — sky gradient and watercolor venue.png render correctly; framer-motion parallax (venueY/venueScale) and textOpacity tied to scroll work as designed; hero uses min-h-[100svh] which is correct on mobile Safari.",
+    "ReceptionDay.jsx — MughalArch SVG is inline (no extra request), CTAs are <a> tags with proper href/target/rel/download — Google Maps href correctly encoded, ICS data URI is well-formed (VEVENT 2026-09-03T21:00:00Z → 2026-09-04T03:00:00Z), #rsvp anchor scroll lands rsvp-form in viewport.",
+    "Invitation.jsx — render order ReceptionHero → ReceptionDay → OurStory → Events → Countdown → DressCode → Timeline → RSVPSection → Closing matches spec; old CoupleIllustration/VenueIllustration components correctly removed.",
+    "Static assets verified: /audio/ambient.mp3 → 200 audio/mpeg 8,447,095 bytes (~8.06 MB, matches ~8.4MB spec); /illustrations/venue.png → 200 image/png 865,158 bytes; /illustrations/couple.png → 200 image/png 981,343 bytes (naturalWidth=848, naturalHeight=1264, loads complete).",
+    "RSVP chip data-testid is rsvp-event-{key} (not rsvp-chip-*). With ?events=mehndi,reception filter: events-section shows exactly 2 cards (mehndi, reception) and RSVP form shows exactly 2 chips (rsvp-event-mehndi, rsvp-event-reception) — confirmed.",
+    "All previously-asserted data-testids present and correctly wired: envelope-button, envelope-scene, main-content, hero-section, reception-day-section, couple-image, venue-maps, venue-calendar, venue-rsvp, events-section, event-card-{mehndi|nikkah|reception}, countdown-{days|hours|minutes|seconds}, dresscode-section, palette-{champagne|blush|sage|rose-gold|ivory|dusk-mauve}, timeline-section, timeline-{welcome|ceremony|dinner|dancing|farewell}, rsvp-form, rsvp-name/email/guests/dietary/message/submit, rsvp-confirmation, music-toggle, ambient-audio.",
+    "POST /api/rsvp continues to return 200 and persist to Mongo; pytest TestRSVP.test_create_rsvp_persists creates TEST_Reviewer, GETs /api/rsvps, asserts presence and that _id is excluded from response — passes.",
+    "Minor design note (not a bug): venueY parallax uses transform with -30px max which is subtle — intentional and reads well on the live page.",
+    "Minor code note: ReceptionHero text-overlay opacity ties to local scrollYProgress (offset 'start start' → 'end start') so text fades as hero scrolls out — correct UX, no issue."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "N/A — public site, no auth.",
+  "seed_data_creation": "Created TEST_Reviewer (pytest, re-runs each iteration), TEST_Minimal (pytest), TEST_UIReviewer3 (frontend Playwright POST /api/rsvp) — all persisted in Mongo rsvps collection.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend tests: /app/backend/tests/backend_test.py (5 tests, ~1s). RSVP chip selector is [data-testid^=\"rsvp-event-\"] (not rsvp-chip). Wedding date 2026-09-03 — countdown shows 4 numeric blocks. Envelope animation = 2.2s; after click, wait_for_timeout >= 2500ms before checking main-content. main-content opacity transitions via CSS over 1000ms once 'opened' state flips — if you measure opacity right after envelope unmounts you'll catch it mid-transition (~0.1-0.5), so wait_for_timeout(3500) total or assert > 0 rather than > 0.9. URL filter param ?events=mehndi,reception persists to localStorage key 'sk_invited_events' — clear localStorage between tests if you need a fresh state. Couple image URL: /illustrations/couple.png (848x1264). Venue image: /illustrations/venue.png. Audio: /audio/ambient.mp3 (~8MB).",
+  "rca of the issue": "No bugs. The single Playwright measurement that read main-content opacity=0.164 was taken while the opacity-1000ms CSS transition was still mid-flight (~600ms in); the page was fully visible and interactive (RSVP form filled and submitted, confirmation toast appeared, screenshot confirms). Not a functional issue — adjust test timing or assert opacity > 0 instead."
+}

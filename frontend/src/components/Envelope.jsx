@@ -162,43 +162,41 @@ export default function Envelope({ onOpen }) {
               >
                 <div className="absolute inset-0" style={{
                   clipPath: "polygon(0 0, 100% 0, 50% 50%)",
-                  background: "linear-gradient(180deg, #F8EDD0 0%, #ECDCB0 70%, #DDC890 100%)",
-                  boxShadow: "0 24px 40px -28px rgba(58,40,20,0.45), inset 0 1px 0 rgba(255,255,255,0.45)",
+                  background: "linear-gradient(180deg, #FBF6EA 0%, #F1E2BD 70%, #E2CE9B 100%)",
+                  boxShadow: "0 24px 40px -28px rgba(58,40,20,0.4), inset 0 1px 0 rgba(255,255,255,0.55)",
                 }} />
-                {/* Tiny corner star ornament */}
-                <svg viewBox="0 0 100 100" className="absolute left-1/2 -translate-x-1/2 top-2 w-6 h-6 opacity-60" aria-hidden>
-                  <path d="M50 20 L55 45 L80 50 L55 55 L50 80 L45 55 L20 50 L45 45 Z" fill="#B8962E" />
-                </svg>
               </motion.div>
 
-              {/* Wax seal at center */}
+              {/* Wax seal at center — softer, more elegant */}
               <motion.div
                 className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
                 animate={
                   stage === "opening"
-                    ? { scale: 0.85, opacity: 0 }
-                    : { scale: [1, 1.04, 1] }
+                    ? { scale: 0.82, opacity: 0 }
+                    : { scale: [1, 1.05, 1] }
                 }
                 transition={
                   stage === "opening"
-                    ? { duration: 0.6, ease: "easeOut" }
-                    : { duration: 3.2, repeat: Infinity, ease: "easeInOut" }
+                    ? { duration: 0.5, ease: "easeOut" }
+                    : { duration: 3.4, repeat: Infinity, ease: "easeInOut" }
                 }
               >
                 <div
-                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center relative"
+                  className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full flex items-center justify-center relative"
                   style={{
                     background:
-                      "radial-gradient(circle at 30% 30%, #ECC974 0%, #C69E3A 45%, #7A5A18 100%)",
+                      "radial-gradient(circle at 32% 30%, #F2D58C 0%, #D2A847 38%, #8E6A1F 100%)",
                     boxShadow:
-                      "inset 0 -4px 8px rgba(0,0,0,0.35), inset 0 2px 4px rgba(255,235,180,0.55), 0 10px 18px -6px rgba(126,99,26,0.55)",
+                      "inset 0 -5px 10px rgba(0,0,0,0.32), inset 0 3px 5px rgba(255,235,180,0.6), 0 14px 22px -8px rgba(126,99,26,0.5)",
                   }}
                 >
+                  {/* delicate inner ring */}
+                  <span className="absolute inset-1 rounded-full" style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.25)" }} />
                   <span
-                    className="text-white/95 text-base sm:text-lg tracking-wider"
-                    style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500 }}
+                    className="text-white/95 leading-none -mt-0.5"
+                    style={{ fontFamily: "'Great Vibes', cursive", fontSize: "26px" }}
                   >
-                    S&nbsp;&amp;&nbsp;K
+                    S&amp;K
                   </span>
                 </div>
               </motion.div>
@@ -209,9 +207,16 @@ export default function Envelope({ onOpen }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: stage === "opening" ? 0 : 1 }}
               transition={{ duration: 1.2, delay: 0.6 }}
-              className="mt-12 font-serif-lux italic text-[14px] sm:text-[15px] text-[#5b5046] tracking-wide"
+              className="mt-12 flex items-center justify-center gap-2 font-serif-lux italic text-[14px] sm:text-[15px] text-[#5b5046] tracking-wide"
             >
-              <span className="font-script text-[#B8962E] text-2xl align-middle mr-2">tap</span>
+              <motion.span
+                animate={{ opacity: [0.75, 1, 0.75] }}
+                transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+                className="font-script text-[#7A5A18] text-[28px] leading-none"
+                style={{ textShadow: "0 1px 2px rgba(255,255,255,0.5)" }}
+              >
+                tap
+              </motion.span>
               to open
             </motion.p>
           </div>
