@@ -1,176 +1,222 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
+/**
+ * Realistic luxury envelope — symmetrical diamond fold (4 triangle flaps meeting at center),
+ * with a gold wax seal "S & K". Cinematic open animation:
+ *   t=0..1.2s : flap rotateX(-180deg)  (gold seal "breaks" as flap lifts)
+ *   t=0.6..2.0s : whole envelope translateY + scale up, opacity → 0
+ *   the underlying main scene is already mounted underneath, so it reveals naturally.
+ */
 export default function Envelope({ onOpen }) {
-  const [opening, setOpening] = useState(false);
+  const [stage, setStage] = useState("idle"); // idle -> opening -> done
 
   const trigger = () => {
-    if (opening) return;
-    setOpening(true);
-    setTimeout(() => onOpen?.(), 1700);
+    if (stage !== "idle") return;
+    setStage("opening");
+    setTimeout(() => {
+      setStage("done");
+      onOpen?.();
+    }, 2200);
+  };
+
+  // Paper texture as data URI (subtle speckle)
+  const paperBg = {
+    background:
+      "linear-gradient(155deg, #FBF6EA 0%, #F4E9D2 60%, #ECDDBC 100%)",
   };
 
   return (
     <AnimatePresence>
-      <motion.section
-        key="envelope-scene"
-        initial={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.9 }}
-        className="fixed inset-0 z-40 flex items-center justify-center overflow-hidden"
-        data-testid="envelope-scene"
-      >
-        {/* Cinematic backdrop */}
-        <div className="absolute inset-0">
-          <div
-            className="absolute inset-0 bg-cover bg-center scale-110 blur-2xl"
-            style={{
-              backgroundImage:
-                "url('https://static.prod-images.emergentagent.com/jobs/8539a073-89b7-492c-956f-0419370bf3bb/images/860761ac5dd717c235e2e481111abf196f1d5d9410e035916b97dc1bce10b377.png')",
-              filter: "saturate(1.15) brightness(0.9)",
-            }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FDFCF9]/60 via-[#FDFCF9]/30 to-[#FDFCF9]/85" />
-          {/* Bokeh dots */}
-          {Array.from({ length: 14 }).map((_, i) => (
-            <motion.span
-              key={i}
-              className="absolute rounded-full"
-              style={{
-                left: `${(i * 73) % 100}%`,
-                top: `${(i * 41) % 100}%`,
-                width: 8 + (i % 5) * 6,
-                height: 8 + (i % 5) * 6,
-                background:
-                  "radial-gradient(circle, rgba(247,231,206,0.9), rgba(212,175,55,0.0) 70%)",
-                filter: "blur(6px)",
-              }}
-              animate={{ y: [0, -16, 0], opacity: [0.55, 0.85, 0.55] }}
-              transition={{ duration: 6 + (i % 4), repeat: Infinity, ease: "easeInOut", delay: i * 0.2 }}
-            />
-          ))}
-        </div>
-
-        {/* Centerpiece */}
-        <div className="relative z-10 px-6 text-center select-none">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.1 }}
-            className="mb-7"
-          >
-            <p className="tracking-luxe-sm text-[10px] sm:text-[11px] text-[#5b5046] uppercase">
-              The Wedding of
-            </p>
-          </motion.div>
-
-          {/* Envelope */}
-          <motion.button
-            onClick={trigger}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            animate={!opening ? { y: [0, -4, 0] } : {}}
-            transition={!opening ? { duration: 4, repeat: Infinity, ease: "easeInOut" } : {}}
-            className="relative mx-auto cursor-elegant block"
-            style={{ width: "min(92vw, 540px)", aspectRatio: "1.55 / 1" }}
-            data-testid="envelope-button"
-            aria-label="Open invitation"
-          >
-            {/* Envelope body */}
-            <div className="absolute inset-0 envelope-shadow rounded-[6px] overflow-hidden"
-              style={{
-                background:
-                  "linear-gradient(155deg, #FFFDF7 0%, #F5EBD8 60%, #EFE2C6 100%)",
-              }}>
-              {/* Diamond fold lines */}
-              <svg viewBox="0 0 600 380" className="absolute inset-0 w-full h-full" preserveAspectRatio="none">
-                <line x1="0" y1="380" x2="300" y2="170" stroke="rgba(184,150,46,0.22)" strokeWidth="1"/>
-                <line x1="600" y1="380" x2="300" y2="170" stroke="rgba(184,150,46,0.22)" strokeWidth="1"/>
-              </svg>
-
-              {/* Names sit in the lower visible portion (below the flap V) */}
-              <div className="absolute left-0 right-0 bottom-0 h-[35%] flex flex-col items-center justify-center px-6">
-                <span className="font-script text-[#B8962E] text-2xl sm:text-3xl leading-none">Simmone &amp; Kaamil</span>
-                <div className="mt-2 flex items-center gap-3 opacity-70">
-                  <span className="hair-rule-h" />
-                  <span className="font-serif-lux text-[9px] tracking-luxe text-[#5b5046]">EST. 2025</span>
-                  <span className="hair-rule-h" />
-                </div>
-              </div>
-            </div>
-
-            {/* Flap */}
+      {stage !== "done" && (
+        <motion.section
+          key="envelope-scene"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-40 flex items-center justify-center overflow-hidden"
+          data-testid="envelope-scene"
+        >
+          {/* Cinematic golden-hour lake backdrop */}
+          <div className="absolute inset-0">
             <motion.div
-              className="absolute left-0 right-0 top-0"
+              className="absolute inset-0 bg-cover bg-center"
               style={{
-                height: "60%",
-                transformOrigin: "top center",
-                transformStyle: "preserve-3d",
+                backgroundImage:
+                  "url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=85&w=2400&auto=format&fit=crop')",
+                filter: "saturate(1.05) brightness(0.92) blur(8px)",
+                transform: "scale(1.15)",
               }}
-              initial={{ rotateX: 0 }}
-              animate={{ rotateX: opening ? -178 : 0 }}
-              transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <div
-                className="absolute inset-0"
+              animate={{ scale: [1.15, 1.22, 1.15] }}
+              transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#FDFCF9]/50 via-[#3a2820]/15 to-[#FDFCF9]/85" />
+            {/* Candle-glow vignette */}
+            <div className="absolute inset-0" style={{
+              background: "radial-gradient(ellipse 60% 50% at center, rgba(255,219,158,0.18), rgba(0,0,0,0) 70%)",
+            }} />
+            {/* Floating light dust */}
+            {Array.from({ length: 22 }).map((_, i) => (
+              <motion.span
+                key={i}
+                className="absolute rounded-full"
                 style={{
-                  clipPath: "polygon(0 0, 100% 0, 50% 100%)",
+                  left: `${(i * 53) % 100}%`,
+                  top: `${(i * 37) % 100}%`,
+                  width: 3 + (i % 4) * 2.5,
+                  height: 3 + (i % 4) * 2.5,
                   background:
-                    "linear-gradient(165deg, #F8EFD8 0%, #E9D7AE 70%, #D8C28A 100%)",
-                  boxShadow: "0 18px 30px -18px rgba(58,40,20,0.45)",
+                    "radial-gradient(circle, rgba(247,231,206,0.95), rgba(212,175,55,0.0) 70%)",
+                  filter: "blur(3px)",
                 }}
+                animate={{ y: [0, -28, 0], opacity: [0.4, 0.95, 0.4] }}
+                transition={{ duration: 7 + (i % 5), repeat: Infinity, ease: "easeInOut", delay: i * 0.15 }}
               />
-              {/* Wax seal on the closed flap */}
+            ))}
+          </div>
+
+          {/* Centerpiece */}
+          <div className="relative z-10 px-6 text-center select-none w-full">
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: stage === "opening" ? 0 : 1, y: 0 }}
+              transition={{ duration: 1.4, delay: 0.2 }}
+              className="mb-7 tracking-luxe text-[10px] sm:text-[11px] text-[#5b5046] uppercase"
+            >
+              <span className="hair-rule-h mr-4" />
+              The Wedding Of
+              <span className="hair-rule-h ml-4" />
+            </motion.p>
+
+            <motion.button
+              onClick={trigger}
+              whileHover={stage === "idle" ? { scale: 1.015 } : {}}
+              whileTap={stage === "idle" ? { scale: 0.985 } : {}}
+              animate={
+                stage === "opening"
+                  ? { y: 30, scale: 1.06, opacity: 0 }
+                  : { y: [0, -3, 0] }
+              }
+              transition={
+                stage === "opening"
+                  ? { duration: 1.4, delay: 0.6, ease: [0.22, 1, 0.36, 1] }
+                  : { duration: 5, repeat: Infinity, ease: "easeInOut" }
+              }
+              className="relative mx-auto cursor-elegant block envelope-shadow"
+              style={{
+                width: "min(90vw, 480px)",
+                aspectRatio: "1.5 / 1",
+                borderRadius: 4,
+                overflow: "visible",
+                perspective: "1200px",
+              }}
+              data-testid="envelope-button"
+              aria-label="Open invitation"
+            >
+              {/* Back / inside (visible after flap opens) */}
+              <div className="absolute inset-0 rounded-[4px] overflow-hidden" style={paperBg}>
+                {/* paper grain */}
+                <div className="absolute inset-0 opacity-30" style={{
+                  backgroundImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/></svg>\")",
+                  mixBlendMode: "multiply",
+                }} />
+                {/* X fold lines from corners to center */}
+                <svg viewBox="0 0 600 400" className="absolute inset-0 w-full h-full" preserveAspectRatio="none">
+                  <line x1="0" y1="0" x2="300" y2="200" stroke="rgba(140,110,40,0.18)" strokeWidth="0.6" />
+                  <line x1="600" y1="0" x2="300" y2="200" stroke="rgba(140,110,40,0.18)" strokeWidth="0.6" />
+                  <line x1="0" y1="400" x2="300" y2="200" stroke="rgba(140,110,40,0.22)" strokeWidth="0.6" />
+                  <line x1="600" y1="400" x2="300" y2="200" stroke="rgba(140,110,40,0.22)" strokeWidth="0.6" />
+                </svg>
+              </div>
+
+              {/* Bottom triangle flap (always visible) */}
+              <div className="absolute inset-0" style={{
+                clipPath: "polygon(0 100%, 100% 100%, 50% 50%)",
+                background: "linear-gradient(170deg, #F4E5C4, #E5D1A4 70%, #D8C28A)",
+                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.4)",
+              }} />
+
+              {/* Left side flap */}
+              <div className="absolute inset-0" style={{
+                clipPath: "polygon(0 0, 50% 50%, 0 100%)",
+                background: "linear-gradient(95deg, #ECDCB8 0%, #E1CFA4 100%)",
+                boxShadow: "inset 1px 0 0 rgba(255,255,255,0.45)",
+              }} />
+
+              {/* Right side flap */}
+              <div className="absolute inset-0" style={{
+                clipPath: "polygon(100% 0, 50% 50%, 100% 100%)",
+                background: "linear-gradient(265deg, #ECDCB8 0%, #E1CFA4 100%)",
+                boxShadow: "inset -1px 0 0 rgba(255,255,255,0.45)",
+              }} />
+
+              {/* Top flap (animated) */}
               <motion.div
-                className="absolute left-1/2 -translate-x-1/2"
-                style={{ top: "55%" }}
-                animate={!opening ? { scale: [1, 1.04, 1] } : { scale: 1 }}
-                transition={!opening ? { duration: 2.4, repeat: Infinity, ease: "easeInOut" } : {}}
+                className="absolute left-0 right-0 top-0 bottom-0"
+                style={{
+                  transformOrigin: "top center",
+                  transformStyle: "preserve-3d",
+                }}
+                animate={{ rotateX: stage === "opening" ? -178 : 0 }}
+                transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="absolute inset-0" style={{
+                  clipPath: "polygon(0 0, 100% 0, 50% 50%)",
+                  background: "linear-gradient(180deg, #F8EDD0 0%, #ECDCB0 70%, #DDC890 100%)",
+                  boxShadow: "0 24px 40px -28px rgba(58,40,20,0.45), inset 0 1px 0 rgba(255,255,255,0.45)",
+                }} />
+                {/* Tiny corner star ornament */}
+                <svg viewBox="0 0 100 100" className="absolute left-1/2 -translate-x-1/2 top-2 w-6 h-6 opacity-60" aria-hidden>
+                  <path d="M50 20 L55 45 L80 50 L55 55 L50 80 L45 55 L20 50 L45 45 Z" fill="#B8962E" />
+                </svg>
+              </motion.div>
+
+              {/* Wax seal at center */}
+              <motion.div
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+                animate={
+                  stage === "opening"
+                    ? { scale: 0.85, opacity: 0 }
+                    : { scale: [1, 1.04, 1] }
+                }
+                transition={
+                  stage === "opening"
+                    ? { duration: 0.6, ease: "easeOut" }
+                    : { duration: 3.2, repeat: Infinity, ease: "easeInOut" }
+                }
               >
                 <div
-                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center"
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center relative"
                   style={{
                     background:
-                      "radial-gradient(circle at 30% 30%, #E8C56A, #B8962E 55%, #7E631A 100%)",
-                    boxShadow: "inset 0 -3px 6px rgba(0,0,0,0.25), 0 8px 18px -6px rgba(126,99,26,0.55)",
+                      "radial-gradient(circle at 30% 30%, #ECC974 0%, #C69E3A 45%, #7A5A18 100%)",
+                    boxShadow:
+                      "inset 0 -4px 8px rgba(0,0,0,0.35), inset 0 2px 4px rgba(255,235,180,0.55), 0 10px 18px -6px rgba(126,99,26,0.55)",
                   }}
                 >
-                  <span className="font-script text-white/95 text-2xl sm:text-3xl leading-none -mt-0.5">S&amp;K</span>
+                  <span
+                    className="text-white/95 text-base sm:text-lg tracking-wider"
+                    style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500 }}
+                  >
+                    S&nbsp;&amp;&nbsp;K
+                  </span>
                 </div>
               </motion.div>
-            </motion.div>
+            </motion.button>
 
-            {/* Invitation card rising */}
-            <motion.div
-              className="absolute left-[8%] right-[8%] top-[18%] bottom-[12%] rounded-sm"
-              initial={{ y: 0, opacity: 0 }}
-              animate={opening ? { y: -120, opacity: 1 } : { y: 0, opacity: 0 }}
-              transition={{ delay: 0.6, duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
-              style={{
-                background: "linear-gradient(180deg, #FFFFFF, #FDFCF9)",
-                border: "1px solid #E8E2D2",
-                boxShadow: "0 22px 50px -20px rgba(58,40,20,0.35)",
-              }}
+            {/* CTA */}
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: stage === "opening" ? 0 : 1 }}
+              transition={{ duration: 1.2, delay: 0.6 }}
+              className="mt-12 font-serif-lux italic text-[14px] sm:text-[15px] text-[#5b5046] tracking-wide"
             >
-              <div className="h-full w-full flex flex-col items-center justify-center px-6">
-                <span className="text-[10px] tracking-luxe text-[#5b5046]">YOU ARE INVITED</span>
-                <span className="font-script text-[#B8962E] text-3xl mt-3">Simmone &amp; Kaamil</span>
-                <span className="font-serif-lux italic text-sm text-[#5b5046] mt-2">are getting married</span>
-              </div>
-            </motion.div>
-          </motion.button>
-
-          {/* CTA */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: opening ? 0 : 1 }}
-            transition={{ duration: 1.2, delay: 0.6 }}
-            className="mt-10 font-serif-lux italic text-[15px] sm:text-base text-[#5b5046]"
-          >
-            You&rsquo;re Invited — <span className="font-script text-[#B8962E] text-2xl align-middle">tap to open</span>
-          </motion.p>
-        </div>
-      </motion.section>
+              <span className="font-script text-[#B8962E] text-2xl align-middle mr-2">tap</span>
+              to open
+            </motion.p>
+          </div>
+        </motion.section>
+      )}
     </AnimatePresence>
   );
 }

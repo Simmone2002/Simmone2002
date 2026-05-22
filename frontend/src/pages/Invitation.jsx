@@ -1,13 +1,15 @@
 import { useState, useRef, useEffect } from "react";
 import Envelope from "@/components/Envelope";
-import Hero from "@/components/Hero";
+import ReceptionHero from "@/components/ReceptionHero";
+import OurStory from "@/components/OurStory";
 import CoupleIllustration from "@/components/CoupleIllustration";
 import Events from "@/components/Events";
 import Countdown from "@/components/Countdown";
 import DressCode from "@/components/DressCode";
-import OurStory from "@/components/OurStory";
+import Timeline from "@/components/Timeline";
+import VenueIllustration from "@/components/VenueIllustration";
 import RSVPSection from "@/components/RSVPSection";
-import Footer from "@/components/Footer";
+import Closing from "@/components/Closing";
 import Particles from "@/components/Particles";
 import MusicToggle from "@/components/MusicToggle";
 
@@ -19,18 +21,16 @@ export default function Invitation() {
   useEffect(() => {
     if (opened) {
       document.body.classList.remove("no-scroll");
-      // Attempt to play audio after user gesture
       const a = audioRef.current;
       if (a) {
         a.volume = 0;
         a.play().then(() => {
-          // gentle fade-in
           let v = 0;
           const id = setInterval(() => {
-            v = Math.min(0.5, v + 0.03);
+            v = Math.min(0.4, v + 0.02);
             a.volume = v;
-            if (v >= 0.5) clearInterval(id);
-          }, 120);
+            if (v >= 0.4) clearInterval(id);
+          }, 160);
         }).catch(() => {});
       }
     } else {
@@ -52,15 +52,17 @@ export default function Invitation() {
       <Particles />
       {!opened && <Envelope onOpen={() => setOpened(true)} />}
 
-      <main className={`relative transition-opacity duration-700 ${opened ? "opacity-100" : "opacity-0 pointer-events-none"}`} data-testid="main-content">
-        <Hero />
+      <main className={`relative transition-opacity duration-1000 ${opened ? "opacity-100" : "opacity-0 pointer-events-none"}`} data-testid="main-content">
+        <ReceptionHero />
+        <OurStory />
         <CoupleIllustration />
         <Events />
         <Countdown />
         <DressCode />
-        <OurStory />
+        <Timeline />
+        <VenueIllustration />
         <RSVPSection />
-        <Footer />
+        <Closing />
       </main>
 
       {opened && <MusicToggle muted={muted} onToggle={toggleMute} />}

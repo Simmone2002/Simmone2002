@@ -1,0 +1,22 @@
+{
+  "summary": "Iteration 2 — full re-test after major redesign (per-guest URL filtering, realistic 4-flap envelope, watercolor venue PNG, expanded sections). Backend 5/5 pytest passing (health, RSVP create+persist, validation, minimal payload). Frontend Playwright covered all 13 reviewer checklist items on both the default URL and ?events=mehndi,reception filter URL — every requirement passed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "useInvitedEvents caches URL events in localStorage — so a guest who once received ?events=mehndi,reception will keep seeing only those 2 events on subsequent visits even if URL is removed. Intentional per requirements but worth noting if a guest is later re-invited to more events.",
+    "Countdown date moved to 2026-09-03 — now correctly future-dated; the 4 numeric blocks render (104 days at test time).",
+    "VenueIllustration uses an <a href='#rsvp'> for the RSVP CTA — natural-anchor scroll worked; also verified scrollIntoView lands #rsvp in viewport.",
+    "Resend test-mode still logs ERROR on POST /api/rsvp due to domain restriction, but the endpoint returns 200 and Mongo write succeeds — matches spec ('200 OK even if delivery restricted').",
+    "All required data-testids are present and correctly wired across new components (envelope-button, envelope-scene, main-content, hero-section, events-section, event-card-{key}, countdown-{days|hours|minutes|seconds}, dresscode-section, palette-{name including dusk-mauve & rose-gold}, timeline-section, timeline-{key}, venue-section, venue-maps, venue-calendar, venue-rsvp, rsvp-form & fields, rsvp-confirmation, music-toggle)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "N/A — public site, no auth.",
+  "seed_data_creation": "Two new RSVPs created during testing: TEST_Reviewer (backend pytest, repeats prior iteration) and TEST_UIReviewer2 (frontend Playwright). All persisted in test_database.rsvps.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend tests at /app/backend/tests/backend_test.py (5 tests, ~1s). URL filter param is `?events=mehndi,reception` (comma-separated, lowercase). useInvitedEvents persists the selection in localStorage key 'sk_invited_events' — when re-testing default URL after a filter test in the SAME browser context, clear localStorage first or test in a fresh context (Playwright opens fresh context per run so no issue observed). Envelope animation takes ~2.2s — always wait_for_timeout(2500) after click. Wedding date is now 2026-09-03 (future-dated), so countdown shows 4 numeric blocks (not countdown-complete).",
+  "rca of the issue": "No bugs found in this iteration."
+}

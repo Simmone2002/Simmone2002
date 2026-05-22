@@ -1,9 +1,12 @@
 import { motion } from "framer-motion";
 
-const codes = [
-  { event: "Mehndi", code: "Festive Eastern wear", palette: "Deep greens, gold accents", accent: "#0A3B2A" },
-  { event: "Nikkah", code: "Modest formal", palette: "Ivories, soft rose gold", accent: "#B76E79" },
-  { event: "Reception", code: "Pastels", palette: "Blush · Sage · Champagne", accent: "#9CAF88" },
+const palettes = [
+  { name: "Champagne",  shades: ["#F7E7CE", "#EAD7AC", "#C7A56B"], label: "Soft & luminous" },
+  { name: "Blush",      shades: ["#FDECEF", "#F3CFD5", "#D29CA4"], label: "Romantic" },
+  { name: "Sage",       shades: ["#E6EBDC", "#B9C7A4", "#7E9572"], label: "Quiet & natural" },
+  { name: "Rose Gold",  shades: ["#F4D9D5", "#E0AFAB", "#B76E79"], label: "Modern romance" },
+  { name: "Ivory",      shades: ["#FBF6EA", "#EFE4CC", "#D6C49A"], label: "Timeless" },
+  { name: "Dusk Mauve", shades: ["#E8DEE5", "#C5B0C2", "#8E7088"], label: "Editorial" },
 ];
 
 export default function DressCode() {
@@ -12,32 +15,58 @@ export default function DressCode() {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <p className="tracking-luxe text-[10px] sm:text-[11px] text-[#5b5046] uppercase">
-            <span className="hair-rule-h mr-3" /> A note on attire <span className="hair-rule-h ml-3" />
+            <span className="hair-rule-h mr-3" /> Reception Dress Code <span className="hair-rule-h ml-3" />
           </p>
-          <h2 className="mt-6 font-serif-lux text-4xl sm:text-5xl text-[#2A2522]">
-            Dress <span className="font-script text-[#B8962E]">elegantly</span>
+          <h2 className="mt-6 font-serif-lux text-3xl sm:text-5xl text-[#2A2522]">
+            A palette of <span className="font-script text-[#B8962E]">pastels</span>
           </h2>
+          <p className="mt-4 font-serif-lux italic text-[#5b5046] max-w-xl mx-auto">
+            Dress softly. Choose any of these tones — let the room feel like a single, beautiful exhale.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {codes.map((c, i) => (
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-8">
+          {palettes.map((p, i) => (
             <motion.div
-              key={c.event}
-              initial={{ opacity: 0, y: 30 }}
+              key={p.name}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.9, delay: i * 0.12 }}
-              className="relative rounded-2xl border border-[#E8E2D2] bg-white/60 p-8 sm:p-10 text-center"
-              data-testid={`dresscode-${c.event.toLowerCase()}`}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.9, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
+              className="group"
+              data-testid={`palette-${p.name.toLowerCase().replace(/\s/g, "-")}`}
             >
-              <div className="mx-auto w-9 h-9 rounded-full" style={{ background: c.accent, opacity: 0.85 }} />
-              <h3 className="mt-6 font-serif-lux text-2xl sm:text-3xl text-[#2A2522]">{c.event}</h3>
-              <div className="hair-rule-h my-3 inline-block" />
-              <p className="font-serif-lux italic text-[#5b5046]">{c.code}</p>
-              <p className="mt-3 text-[11px] tracking-luxe-sm uppercase text-[#5b5046]">{c.palette}</p>
+              {/* Stacked swatches */}
+              <div className="relative h-44 sm:h-52 rounded-md overflow-hidden border border-[#E8E2D2] shadow-[0_20px_50px_-30px_rgba(58,40,20,0.35)]">
+                {p.shades.map((c, j) => (
+                  <div key={j} className="absolute inset-0" style={{
+                    background: c,
+                    clipPath: j === 0 ? "polygon(0 0, 100% 0, 100% 38%, 0 55%)"
+                      : j === 1 ? "polygon(0 55%, 100% 38%, 100% 70%, 0 80%)"
+                      : "polygon(0 80%, 100% 70%, 100% 100%, 0 100%)",
+                  }} />
+                ))}
+                {/* hairline shine */}
+                <div className="absolute inset-0 opacity-30 mix-blend-overlay" style={{
+                  background: "linear-gradient(135deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 35%)",
+                }} />
+              </div>
+              <div className="mt-4 flex items-center justify-between">
+                <h3 className="font-serif-lux text-[18px] sm:text-[20px] text-[#2A2522]">{p.name}</h3>
+                <span className="font-serif-lux italic text-[12px] text-[#5b5046]">{p.label}</span>
+              </div>
+              <div className="mt-2 flex gap-1.5">
+                {p.shades.map((c, j) => (
+                  <span key={j} className="w-3 h-3 rounded-full" style={{ background: c, boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.06)" }} />
+                ))}
+              </div>
             </motion.div>
           ))}
         </div>
+
+        <p className="mt-14 text-center font-serif-lux italic text-sm text-[#5b5046]">
+          Kindly avoid red and bridal whites · Western formal or Eastern wear, both welcome
+        </p>
       </div>
     </section>
   );
