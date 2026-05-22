@@ -16,7 +16,17 @@ Cinematic, luxury, minimal-with-desi-soul digital wedding invitation for Simmone
 ### v1 (initial MVP)
 - Envelope opening → Hero → couple illustration → 3 event cards → countdown → dress code → Our Story → RSVP → footer.
 
-### v2 (cinematic redesign — current)
+### v3 (current — sky hero + reception day arch)
+- **Audio replaced** with Kevin MacLeod's *Aurea Carmina* (CC BY 4.0) — soft cinematic instrumental, 8 MB, auto loops with fade-in after envelope tap.
+- **Hero redesigned**: golden-hour sky with drifting clouds + small elegant overlay text (Urdu accent, names, "are getting married", date, venue) + watercolor Royal Ambassador venue floating at the bottom of the viewport. Mobile-first.
+- **New ReceptionDay section** — Mughal arch SVG (hand-drawn line art with hanging vines, rosettes, crowning star) framing the new maroon-lehnga couple illustration. Arabic verse "وَخَلَقْنَاكُمْ أَزْوَاجًا" + translation. Names, date, venue, and Google Maps / Add-to-Calendar / RSVP CTAs.
+- **New couple illustration** (AI-generated via Nano Banana) — South Asian bride in deep maroon and gold embroidered lehnga with long flowing train, groom in fitted black tuxedo, walking from behind hand in hand.
+- Removed standalone CoupleIllustration & VenueIllustration sections — both are now integrated into Hero + ReceptionDay.
+
+### v2 (earlier — cinematic redesign)
+- Realistic 4-flap envelope + watercolor venue + per-guest event filtering via `?events=` URL param + 6-palette dress code + Timeline + closing.
+
+### v1 (initial MVP)
 - **Realistic 4-flap envelope** with diamond fold + gold "S & K" wax seal + golden-hour lake backdrop, candle-glow vignette, drifting gold dust.
 - **Cinematic ReceptionHero** with Royal Ambassador parallax + scroll blur + Urdu accent calligraphy.
 - **Our Story** editorial layout.
